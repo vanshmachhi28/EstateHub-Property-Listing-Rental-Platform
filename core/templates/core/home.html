@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% block title %}EstateHub | Home{% endblock %}
+
+{% block content %}
+<style>
+
+.glass-home-card {
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.4s ease;
+}
+
+.glass-home-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.city-card {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+    color: white;
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    font-weight: bold;
+    transition: 0.4s ease;
+}
+
+.city-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+}
+
+.testimonial-card {
+    background: rgba(255,255,255,0.8);
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    transition: 0.3s ease;
+}
+
+.testimonial-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+.cta-section {
+    background: linear-gradient(135deg, #1e3a8a, #2563eb);
+}
+
+</style>
+
+<!-- CAROUSEL (UNCHANGED DESIGN) -->
+<div id="estateCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+
+    <div class="carousel-inner">
+
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+            <img src="https://images.pexels.com/photos/106399/pexels-photo-106399.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption text-start">
+                <h1>Find Your Dream Home</h1>
+                <p>Premium Indian real estate platform</p>
+            </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+            <img src="https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption">
+                <h1>Luxury Living</h1>
+                <p>Modern villas and apartments</p>
+            </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="carousel-item">
+            <img src="https://images.pexels.com/photos/259588/pexels-photo-259588.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption">
+                <h1>Trusted Across India</h1>
+                <p>Serving 50+ cities</p>
+            </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="carousel-item">
+            <img src="https://images.pexels.com/photos/1396132/pexels-photo-1396132.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption">
+                <h1>Verified Properties</h1>
+                <p>Safe and secure transactions</p>
+            </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="carousel-item">
+            <img src="https://images.pexels.com/photos/186077/pexels-photo-186077.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption">
+                <h1>Smart Investments</h1>
+                <p>Buy • Sell • Rent properties</p>
+            </div>
+        </div>
+
+        <!-- Slide 6 -->
+        <div class="carousel-item">
+            <img src="https://images.pexels.com/photos/323705/pexels-photo-323705.jpeg"
+                 class="d-block w-100 carousel-img">
+            <div class="carousel-caption">
+                <h1>Premium Locations</h1>
+                <p>Top real estate across India</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Controls -->
+    <button class="carousel-control-prev" type="button" data-bs-target="#estateCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#estateCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+<!-- WHY CHOOSE US -->
+<section class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Why Choose EstateHub?</h2>
+        <p class="text-muted">India’s most trusted real estate platform</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="glass-home-card p-4 text-center">
+                <h5>Verified Listings</h5>
+                <p>Every property is manually verified for authenticity and transparency.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-home-card p-4 text-center">
+                <h5>Secure Payments</h5>
+                <p>End-to-end encrypted transactions for safe and secure bookings.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="glass-home-card p-4 text-center">
+                <h5>AI Powered Insights</h5>
+                <p>Smart pricing analysis and investment suggestions.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- FEATURED CITIES -->
+<section class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">Explore Top Cities</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-3">
+            <div class="city-card">Mumbai</div>
+        </div>
+        <div class="col-md-3">
+            <div class="city-card">Delhi</div>
+        </div>
+        <div class="col-md-3">
+            <div class="city-card">Bangalore</div>
+        </div>
+        <div class="col-md-3">
+            <div class="city-card">Hyderabad</div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- TESTIMONIALS -->
+<section class="container my-5">
+    <div class="text-center mb-5">
+        <h2 class="fw-bold">What Our Clients Say</h2>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-md-4">
+            <div class="testimonial-card p-4">
+                <p>"EstateHub helped me find my dream home within a week!"</p>
+                <strong>— Raj Mehta</strong>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="testimonial-card p-4">
+                <p>"Smooth rental process and transparent pricing."</p>
+                <strong>— Priya Sharma</strong>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="testimonial-card p-4">
+                <p>"Highly professional platform. 100% recommended."</p>
+                <strong>— Arjun Kapoor</strong>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- CALL TO ACTION -->
+<section class="cta-section text-center py-5">
+    <div class="container">
+        <h2 class="fw-bold text-white mb-3">Ready To Find Your Perfect Home?</h2>
+        <a href="{% url 'properties' %}" class="btn btn-light btn-lg px-5">
+            Browse Properties
+        </a>
+    </div>
+</section>
+
+
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <h2 class="text-center mb-4">Rent Reports & Analytics</h2>
+
+    <div class="glass-card p-4">
+
+        <canvas id="rentChart"></canvas>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    const ctx = document.getElementById('rentChart');
+    new Chart(ctx, {
+        type: 'bar',
+        data: {
+            labels: {{ months|safe }},
+            datasets: [{
+                label: 'Revenue',
+                data: {{ revenues|safe }},
+                backgroundColor: 'rgba(108, 99, 255, 0.7)'
+            }]
+        }
+    });
+</script>
+
+{% endblock %}

@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(135deg, #e9f0ff, #f5f9ff);
+}
+
+/* Premium Glass Card */
+.glass-card {
+    background: rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px rgba(37, 99, 235, 0.12);
+    transition: all 0.4s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 60px rgba(37, 99, 235, 0.2);
+}
+
+/* Cover Image */
+.cover-img {
+    height: 450px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: transform 0.5s ease;
+}
+
+.cover-img:hover {
+    transform: scale(1.02);
+}
+
+/* Gallery */
+.gallery-img {
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    transition: all 0.4s ease;
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.07);
+    box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+}
+
+/* Price */
+.price-tag {
+    font-size: 1.8rem;
+    font-weight: 700;
+    background: linear-gradient(90deg, #2563eb, #1e40af);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+
+
+/* Section Heading */
+.section-title {
+    font-weight: 700;
+    color: #1e293b;
+    letter-spacing: 1px;
+}
+</style>
+
+<div class="container py-5">
+
+    <!-- PROPERTY HEADER -->
+    <div class="glass-card p-5 mb-5 text-center">
+
+        <h1 class="fw-bold mb-3">{{ property.title }}</h1>
+
+        <p class="text-muted fs-5">
+            {{ property.city }} | {{ property.bhk }} BHK | {{ property.carpet_area }} sqft
+        </p>
+
+        <p class="price-tag mb-4">₹ {{ property.price }} Lac</p>
+
+        <!-- COVER IMAGE -->
+        {% if property.cover_image %}
+            <img src="{{ property.cover_image.url }}"
+                 class="img-fluid cover-img w-100">
+        {% endif %}
+
+    </div>
+
+
+    <!-- DESCRIPTION -->
+    <div class="glass-card p-4 mb-5">
+        <h4 class="section-title mb-3">Property Description</h4>
+        <p class="text-muted fs-5">
+            {{ property.description }}
+        </p>
+    </div>
+
+
+    <!-- GALLERY -->
+    <div class="glass-card p-5">
+        <h4 class="section-title text-center mb-4">Property Gallery</h4>
+
+        {% if property.gallery.all %}
+        <div class="row g-4">
+            {% for img in property.gallery.all %}
+            <div class="col-md-4 col-sm-6">
+                <img src="{{ img.image.url }}"
+                     class="img-fluid gallery-img w-100">
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="text-center text-muted">No gallery images available.</p>
+        {% endif %}
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="container mt-5">
+
+    <div class="rent-header text-center mb-5">
+        <h1 class="rent-title">Rent Management Dashboard</h1>
+        <p class="rent-subtitle">Track agreements, payments & revenue insights</p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Total Agreements -->
+        <div class="col-md-4">
+            <div class="glass-card stats-card">
+                <h5>Total Agreements</h5>
+                <h2>{{ total_agreements }}</h2>
+            </div>
+        </div>
+
+        <!-- Active Tenants -->
+        <div class="col-md-4">
+            <div class="glass-card stats-card">
+                <h5>Active Tenants</h5>
+                <h2>{{ active_tenants }}</h2>
+            </div>
+        </div>
+
+        <!-- Monthly Revenue -->
+        <div class="col-md-4">
+            <div class="glass-card stats-card">
+                <h5>Monthly Revenue</h5>
+                <h2>₹ {{ total_revenue }}</h2>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="glass-card mt-5 p-4">
+        <h4 class="mb-4">Recent Rent Agreements</h4>
+
+        <table class="table table-dark table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Property</th>
+                    <th>Tenant</th>
+                    <th>Rent</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for agreement in agreements %}
+                <tr>
+                    <td>{{ agreement.property.title }}</td>
+                    <td>{{ agreement.tenant.username }}</td>
+                    <td>₹ {{ agreement.monthly_rent }}</td>
+                    <td>
+                        <span class="badge bg-success">
+                            {{ agreement.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4">No agreements available</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}

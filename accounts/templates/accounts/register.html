@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register | EstateHub</title>
+    <style>
+        body {
+            margin:0;
+            height:100vh;
+            background:linear-gradient(135deg,#111439,#1e256e);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            font-family:Segoe UI,Arial;
+        }
+        .card {
+            background:white;
+            width:420px;
+            padding:40px;
+            border-radius:16px;
+            box-shadow:0 30px 70px rgba(0,0,0,0.35);
+        }
+        h2 { text-align:center; color:#111439; margin-bottom:25px; }
+        input {
+            width:100%;
+            padding:12px;
+            margin-bottom:14px;
+            border-radius:8px;
+            border:1px solid #ccc;
+        }
+        button {
+            width:100%;
+            padding:12px;
+            background:linear-gradient(90deg,#111439,#1e256e);
+            color:white;
+            border:none;
+            border-radius:8px;
+            font-size:15px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+        button:hover { opacity:0.9; }
+        .msg { color:red; text-align:center; margin-bottom:10px; }
+        .success { color:green; }
+        .link { text-align:center; margin-top:15px; }
+    </style>
+
+    <script>
+        function validateForm(){
+            let p = document.getElementById("password").value;
+            let cp = document.getElementById("confirm_password").value;
+            if(p !== cp){
+                alert("Passwords do not match");
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>Create Account</h2>
+
+    {% for message in messages %}
+        <div class="msg {% if message.tags %}{{ message.tags }}{% endif %}">
+            {{ message }}
+        </div>
+    {% endfor %}
+
+    <form method="post" onsubmit="return validateForm();">
+        {% csrf_token %}
+        <input type="text" name="fullname" placeholder="Full Name" required>
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="email" name="email" placeholder="Email Address" required>
+        <input type="password" name="password" id="password" placeholder="Password" required>
+        <input type="password" name="confirm_password" id="confirm_password" placeholder="Confirm Password" required>
+        <button type="submit">Register</button>
+    </form>
+
+    <div class="link">
+        Already have an account? <a href="/accounts/login/">Login</a><br>
+        <a href="/">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,20 @@
+{% extends "core/base.html" %}
+
+{% block title %}Dashboard | EstateHub{% endblock %}
+
+{% block content %}
+<div class="bg-white p-4 rounded shadow">
+    <h2>Welcome, {{ request.user.first_name }}</h2>
+    <p>You are successfully logged in.</p>
+
+    <hr>
+
+    <ul>
+        <li>Manage your profile</li>
+        <li>View saved properties</li>
+        <li>Contact property owners</li>
+    </ul>
+
+    <a href="/accounts/logout/" class="btn btn-dark mt-3">Logout</a>
+</div>
+{% endblock %}

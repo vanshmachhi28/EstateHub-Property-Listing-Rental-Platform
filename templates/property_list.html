@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+
+<div class="container mt-5">
+
+  <h2 class="fw-bold mb-4">Available Properties</h2>
+
+  <!-- FILTER BAR -->
+  <form method="get" class="row g-3 mb-5">
+    <div class="col-md-3">
+      <input name="city" class="form-control" placeholder="City">
+    </div>
+    <div class="col-md-3">
+      <select name="bhk" class="form-select">
+        <option value="">BHK</option>
+        <option>1</option><option>2</option><option>3</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <select name="price" class="form-select">
+        <option value="">Max Price</option>
+        <option value="5000000">50 Lac</option>
+        <option value="10000000">1 Cr</option>
+      </select>
+    </div>
+    <div class="col-md-3">
+      <button class="btn btn-primary w-100">Search</button>
+    </div>
+  </form>
+
+  <!-- PROPERTY GRID -->
+  <div class="row">
+    {% for p in properties %}
+    <div class="col-md-6 mb-4">
+
+      <div class="glass-card">
+
+       {% if p.cover_image %}
+    <img src="{{ p.cover_image.url }}" class="card-img-top"
+         style="height:220px; object-fit:cover;">
+{% else %}
+    <img src="{% static 'images/default.jpg' %}" class="card-img-top"
+         style="height:220px; object-fit:cover;">
+{% endif %}
+
+
+
+
+
+
+        <div class="card-body p-4">
+          <h5 class="fw-bold">{{ p.title }}</h5>
+          <p class="text-muted">{{ p.city }} | {{ p.bhk }} BHK</p>
+
+          <div class="price mb-2">
+            ₹ {{ p.price }} Lac • {{ p.carpet_area }} sqft
+          </div>
+
+          <p>Facing: {{ p.facing }} | Balcony: {{ p.balcony|yesno:"Yes,No" }}</p>
+
+          <div class="d-flex justify-content-between mt-3">
+            <a href="{% url 'property_detail' p.pk %}" class="btn btn-outline-primary">
+              View Details
+            </a>
+            <a href="{% url 'add_wishlist' p.pk %}" class="btn btn-outline-danger">
+              ❤️ Wishlist
+            </a>
+            {% if p.is_for_rent and p.availability_status == "Available" %}
+          <a href="{% url 'request_rent' p.pk %}" class="btn glass-btn">
+             Request Rent
+          </a>
+          {% endif %}
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+    {% empty %}
+      <p>No properties found.</p>
+    {% endfor %}
+  </div>
+
+</div>
+
+{% endblock %}

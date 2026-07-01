@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">My Wishlist</h2>
+
+    {% if wishlist_items %}
+        <div class="row">
+            {% for item in wishlist_items %}
+                <div class="col-md-6 mb-4">
+                    <div class="glass-card p-3">
+
+                       {% if item.property.cover_image %}
+    <img src="{{ item.property.cover_image.url }}" class="card-img-top">
+{% else %}
+    <img src="{% static 'images/default.jpg' %}" class="card-img-top">
+{% endif %}
+
+
+
+
+
+                        <h5 class="fw-bold">{{ item.property.title }}</h5>
+                        <p class="text-muted">
+                            {{ item.property.city }} | {{ item.property.bhk }} BHK
+                        </p>
+
+                        <div class="price mb-3">
+                            ₹ {{ item.property.price }} Lac • {{ item.property.carpet_area }} sqft
+                        </div>
+
+                        <div class="d-flex justify-content-between">
+                            <a href="{% url 'property_detail' item.property.pk %}" class="btn btn-outline-primary">
+                                View
+                            </a>
+
+                            <a href="{% url 'remove_wishlist' item.property.pk %}" 
+                               class="btn btn-outline-danger">
+                                Remove
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <p class="text-muted">Your wishlist is empty.</p>
+    {% endif %}
+</div>
+
+{% endblock %}

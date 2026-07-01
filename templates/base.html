@@ -1,0 +1,114 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}EstateHub{% endblock %}</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/estatehubstyle.css' %}">
+
+</head>
+
+<body>
+
+<!-- SUCCESS / INFO MESSAGES -->
+{% if messages %}
+<div class="container mt-3">
+    {% for message in messages %}
+        <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+            {{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark estate-navbar sticky-top">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="{% url 'home' %}">EstateHub</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#estateNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="estateNavbar">
+            <ul class="navbar-nav ms-auto align-items-center gap-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'home' %}">Home</a>
+                </li>
+
+                <!-- Visible to all, protected by login_required in views -->
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'about' %}?next={{ request.path }}">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'contact' %}?next={{ request.path }}">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{% url 'properties' %}">Properties</a>
+                </li>
+
+                <li class="nav-item">
+                     <a class="nav-link" href="{% url 'wishlist' %}">Wishlist</a>
+                </li>
+
+                
+                <li class="nav-item">
+                    <a class="nav-link {% if request.path == '/rent/' %}active{% endif %}" href="{% url 'rent_dashboard' %}">Rent</a>
+                </li>
+                
+                <li class="nav-item">
+                     <a class="nav-link" href="{% url 'report_dashboard' %}">Reports</a>
+                </li>
+
+              {% if user.is_authenticated %}
+<li class="nav-item text-white fw-semibold">
+    Welcome, {{ user.username }}
+</li>
+
+<li class="nav-item">
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn btn-outline-light btn-sm px-3">
+            Logout
+        </button>
+    </form>
+</li>
+{% else %}
+<li class="nav-item">
+    <a class="btn btn-outline-light btn-sm px-3" href="{% url 'login' %}">
+        Login
+    </a>
+</li>
+{% endif %}
+
+                <li class="nav-item">
+                    <a class="nav-link" href="/admin/">Admin</a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- PAGE CONTENT -->
+{% block content %}{% endblock %}
+
+<!-- FOOTER -->
+<footer class="estate-footer text-center mt-5">
+    © 2026 EstateHub | All Rights Reserved
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

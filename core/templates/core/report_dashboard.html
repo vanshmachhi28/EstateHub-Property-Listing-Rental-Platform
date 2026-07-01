@@ -1,0 +1,199 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<style>
+
+.report-section{
+    padding-top:60px;
+    padding-bottom:80px;
+}
+
+/* heading */
+
+.report-title{
+    font-size:40px;
+    font-weight:700;
+    text-align:center;
+    color:#1e293b;
+    margin-bottom:10px;
+}
+
+.report-subtitle{
+    text-align:center;
+    color:#64748b;
+    margin-bottom:50px;
+}
+
+/* cards */
+
+.report-card{
+    background:rgba(255,255,255,0.75);
+    backdrop-filter:blur(12px);
+    border-radius:18px;
+    padding:35px;
+    text-align:center;
+    transition:all .35s ease;
+    border:1px solid rgba(0,0,0,0.05);
+    box-shadow:0 10px 35px rgba(0,0,0,0.08);
+}
+
+.report-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 40px rgba(0,0,0,0.15);
+}
+
+.report-icon{
+    width:40px;
+    margin-bottom:12px;
+}
+
+.report-number{
+    font-size:28px;
+    font-weight:700;
+    color:#1e293b;
+}
+
+.report-label{
+    color:#64748b;
+    margin-top:6px;
+}
+
+/* buttons */
+
+.report-actions{
+    margin-top:60px;
+    text-align:center;
+}
+
+.report-btn{
+    border-radius:30px;
+    padding:12px 28px;
+    margin:10px;
+    font-weight:500;
+    transition:all .3s;
+}
+
+.report-btn:hover{
+    transform:scale(1.05);
+}
+
+.report-btn-pdf{
+    background:#f1f5f9;
+}
+
+.report-btn-excel{
+    background:#22c55e;
+    color:white;
+}
+
+</style>
+
+<section class="container report-section">
+
+<div class="report-title">
+EstateHub Analytics Dashboard
+</div>
+
+<div class="report-subtitle">
+Platform activity and performance overview
+</div>
+
+
+<div class="row g-4">
+
+<div class="col-md-3">
+<div class="report-card">
+
+<img class="report-icon"
+src="https://cdn-icons-png.flaticon.com/512/681/681494.png">
+
+<div class="report-number">
+{{ total_properties }}
+</div>
+
+<div class="report-label">
+Total Properties
+</div>
+
+</div>
+</div>
+
+
+<div class="col-md-3">
+<div class="report-card">
+
+<img class="report-icon"
+src="https://cdn-icons-png.flaticon.com/512/747/747376.png">
+
+<div class="report-number">
+{{ total_users }}
+</div>
+
+<div class="report-label">
+Registered Users
+</div>
+
+</div>
+</div>
+
+
+<div class="col-md-3">
+<div class="report-card">
+
+<img class="report-icon"
+src="https://cdn-icons-png.flaticon.com/512/1170/1170576.png">
+
+<div class="report-number">
+{{ total_rents }}
+</div>
+
+<div class="report-label">
+Rent Records
+</div>
+
+</div>
+</div>
+
+
+<div class="col-md-3">
+<div class="report-card">
+
+<img class="report-icon"
+src="https://cdn-icons-png.flaticon.com/512/3135/3135706.png">
+
+<div class="report-number">
+₹ {{ total_revenue }}
+</div>
+
+<div class="report-label">
+Revenue Generated
+</div>
+
+</div>
+</div>
+
+</div>
+
+
+<div class="report-actions">
+
+<a href="{% url 'export_pdf_report' %}" 
+class="btn report-btn report-btn-pdf">
+
+Download PDF Report
+
+</a>
+
+<a href="{% url 'export_excel_report' %}" 
+class="btn report-btn report-btn-excel">
+
+Download Excel Report
+
+</a>
+
+</div>
+
+
+</section>
+
+{% endblock %}
